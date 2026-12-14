@@ -184,7 +184,7 @@
       cart.forEach(item => {
         subtotal += item.price * item.qty;
         const icon = item.id?.includes('g') || item.id?.includes('p') ? './resources/icons/icons_handgun.png' : './resources/icons/icons_revolver.png';
-        itemsHtml += `<div class="cart-item-row"><div class="item-info"><h4><img src="${icon}" width="16"> ${item.name}</h4><div class="item-meta">Qty: ${item.qty} · ${item.spec || ''}</div></div><div class="item-price">$${(item.price * item.qty).toFixed(0)}</div></div>`;
+        itemsHtml += `<div class="cart-item-row"><div class="item-info"><h4><img src="${escapeHtml(icon)}" width="16"> ${escapeHtml(item.name)}</h4><div class="item-meta">Qty: ${Number(item.qty) || 0} · ${escapeHtml(item.spec || '')}</div></div><div class="item-price">$${(item.price * item.qty).toFixed(0)}</div></div>`;
       });
       itemsHtml += '</div>';
       const fflFee = cart.length * 25, total = subtotal + fflFee;
@@ -197,6 +197,9 @@
       if (cart.length === 0) { alert('Your cart is empty.'); return; }
       const user = getCurrentUser();
       if (!user) { alert('Please log in to place an order.'); window.location.href = 'auth_page.html'; return; }
+      if (placeBtn.disabled) return;
+      placeBtn.disabled = true;
+      placeBtn.textContent = 'Placing Order...';
       const orderData = { userEmail: user.email, items: cart.map(item => ({ name: item.name, qty: item.qty })) };
       try {
         const savedOrder = await createOrder(orderData);
@@ -212,6 +215,11 @@
       } catch (e) {
         console.error('Order error:', e);
         alert('Order failed: ' + (e.message || 'Could not connect to server.'));
+      } finally {
+        if (placeBtn.isConnected) {
+          placeBtn.disabled = cart.length === 0;
+          placeBtn.textContent = 'Confirm Order →';
+        }
       }
     };
     function setBackLink() {

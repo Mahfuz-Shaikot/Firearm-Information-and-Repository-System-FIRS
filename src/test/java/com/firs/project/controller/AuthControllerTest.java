@@ -5,6 +5,8 @@ import com.firs.project.service.AuthService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import com.firs.project.config.SecurityConfig;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -13,8 +15,10 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 @WebMvcTest(AuthController.class)
+@Import(SecurityConfig.class)
 class AuthControllerTest {
 
     @Autowired
@@ -32,6 +36,7 @@ class AuthControllerTest {
         when(authService.login("customer@test.com", "test123")).thenReturn(user);
 
         mockMvc.perform(post("/api/login")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"customer@test.com\",\"password\":\"test123\"}"))
                 .andExpect(status().isOk())
@@ -44,6 +49,7 @@ class AuthControllerTest {
         when(authService.login("customer@test.com", "wrong")).thenReturn(null);
 
         mockMvc.perform(post("/api/login")
+                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"customer@test.com\",\"password\":\"wrong\"}"))
                 .andExpect(status().isUnauthorized());

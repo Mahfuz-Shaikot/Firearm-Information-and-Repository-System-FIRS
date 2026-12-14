@@ -34,6 +34,8 @@ class UserServiceTest {
         User result = userService.registerUser(user);
 
         assertSame(user, result);
+        assertTrue(user.getPassword().startsWith("$2"));
+        assertNotEquals("test123", user.getPassword());
         verify(userRepository).save(user);
     }
 
@@ -50,5 +52,21 @@ class UserServiceTest {
 
         assertEquals("Email already registered", exception.getMessage());
         verify(userRepository, never()).save(any(User.class));
+    }
+
+    @Test
+    void registerUserCannotSelfAssignAdminRole() {
+        User user = new User();
+        user.setName("Escalation Attempt");
+        user.setEmail("attacker@test.com");
+        user.setPassword("test123");
+        user.setRole("admin");
+        when(userRepository.findByEmail("attacker@test.com")).thenReturn(Optional.empty());
+        when(userRepository.save(user)).thenReturn(user);
+
+        User result = userService.registerUser(user);
+
+        assertEquals("customer", result.getRole());
+        verify(userRepository).save(user);
     }
 }

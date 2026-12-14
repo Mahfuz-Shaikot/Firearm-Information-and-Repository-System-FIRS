@@ -189,13 +189,13 @@ function updateCartUI() {
         const product = getProductById(item.id);
         const iconSrc = product?.image || './resources/icons/icons_handgun.png';
         html += `<div class="cart-item">
-            <div class="cart-item-img"><img src="${iconSrc}" alt="item" width="30"></div>
+            <div class="cart-item-img"><img src="${escapeHtml(iconSrc)}" alt="item" width="30"></div>
             <div style="flex:1;">
-                <div class="cart-item-name">${item.name}</div>
-                <div class="cart-item-spec">${item.spec || ''} · Qty: ${item.qty}</div>
-                <div class="cart-item-price">$${item.price}</div>
+                <div class="cart-item-name">${escapeHtml(item.name)}</div>
+                <div class="cart-item-spec">${escapeHtml(item.spec || '')} · Qty: ${Number(item.qty) || 0}</div>
+                <div class="cart-item-price">$${escapeHtml(item.price)}</div>
             </div>
-            <div class="cart-item-remove" onclick="removeFromCart('${item.id}')"><img src="./resources/icons/icons_cross.png" alt="remove" width="16"></div>
+            <div class="cart-item-remove" onclick="removeFromCart('${escapeHtml(item.id)}')"><img src="./resources/icons/icons_cross.png" alt="remove" width="16"></div>
         </div>`;
     });
     container.innerHTML = html;
@@ -211,6 +211,17 @@ function toggleCart() {
 
 // ---------- BACKEND API CALLS ----------
 const API_BASE = '/api';
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[character]);
+}
+window.escapeHtml = escapeHtml;
 
 async function registerUser(userData) {
     const res = await fetch(`${API_BASE}/register`, {

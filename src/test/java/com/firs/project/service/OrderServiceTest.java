@@ -45,7 +45,7 @@ class OrderServiceTest {
         product.setPrice(10.0);
 
         when(userRepository.findByEmail("customer@test.com")).thenReturn(Optional.of(user));
-        when(productRepository.findAll()).thenReturn(List.of(product));
+        when(productRepository.findAllByNameIn(any())).thenReturn(List.of(product));
         when(orderRepository.save(any(Order.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
         List<Map<String, Object>> cart = List.of(Map.of("name", "Sample Product", "qty", 2));
@@ -78,7 +78,7 @@ class OrderServiceTest {
     void createOrderRejectsUnknownProduct() {
         User user = new User();
         when(userRepository.findByEmail("customer@test.com")).thenReturn(Optional.of(user));
-        when(productRepository.findAll()).thenReturn(List.of());
+        when(productRepository.findAllByNameIn(any())).thenReturn(List.of());
         List<Map<String, Object>> cart = List.of(Map.of("name", "Missing Product", "qty", 1));
 
         RuntimeException exception = assertThrows(RuntimeException.class,
@@ -94,5 +94,27 @@ class OrderServiceTest {
         when(orderRepository.findAll()).thenReturn(orders);
 
         assertSame(orders, orderService.getAllOrders());
+    }
+
+    @Test
+    void createOrderRejectsNonPositiveQuantity() {
+        User user = new User();
+        when(userRepository.findByEmail("customer@test.com")).thenReturn(Optional.of(user));
+        when(productRepository.findAllByNameIn(any())).thenReturn(List.of(
+                createProduct("Sample Product", 10.0)));
+        List<Map<String, Object>> cart = List.of(Map.of("name", "Sample Product", "qty", 0));
+
+        RuntimeException exception = assertThrows(RuntimeException.class,
+                () -> orderService.createOrder("customer@test.com", cart));
+
+        assertEquals("Quantity must be a positive integer", exception.getMessage());
+        verify(orderRepository, never()).save(any(Order.class));
+    }
+
+    private Product createProduct(String name, double price) {
+        Product product = new Product();
+        product.setName(name);
+        product.setPrice(price);
+        return product;
     }
 }

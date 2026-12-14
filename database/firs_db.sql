@@ -17,22 +17,22 @@ SELECT *
 FROM (
         SELECT 'Jason M.' AS name,
             'customer@firs.com' AS email,
-            'customer123' AS password,
+            '$2b$10$UA0Ql2.1n8F7f5MjrpZ6seIqvuAOCQJyG8ddogK.2npYxoTODReRK' AS password,
             'customer' AS role
         UNION ALL
         SELECT 'Lt. James Holloway',
             'gov@firs.com',
-            'gov123',
+            '$2b$10$15sf3H.jrjgSGqsFbvy7gOcrc1bvfCcht/Ii/Ot6cvwsoiZf40QOG',
             'govt'
         UNION ALL
         SELECT 'Ridge Arms LLC',
             'dealer@firs.com',
-            'dealer123',
+            '$2b$10$5H5utbRQfg4cAAowa9vBKu1oEISOeHn.ZazLGKignUUvVxC8vXOg.',
             'dealer'
         UNION ALL
         SELECT 'SuperAdmin',
             'admin@firs.com',
-            'admin123',
+            '$2b$10$pRuTZ8oxlC7Y8RvyFinhdOebXX8tI0uqOkJFFv6qK5WkKTWnC4sbu',
             'admin'
     ) AS tmp
 WHERE NOT EXISTS (
