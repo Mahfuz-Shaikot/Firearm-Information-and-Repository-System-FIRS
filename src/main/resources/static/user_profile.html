@@ -51,6 +51,16 @@
         .info-row { display: flex; gap: 24px; margin-bottom: 16px; }
         .info-label { width: 140px; font-family: 'Rajdhani'; font-size: 12px; letter-spacing: 1px; color: var(--ash2); }
         .info-value { font-family: 'DM Sans'; color: var(--white); }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .profile-container { padding: 20px 16px; }
+            h1 { font-size: clamp(30px, 9vw, 36px); }
+            .info-row { flex-wrap: wrap; gap: 6px 12px; }
+            .info-label { flex: 0 0 100%; width: auto; }
+            .info-value { overflow-wrap: anywhere; }
+            .btn { min-height: 44px; margin: 0 8px 8px 0; }
+            .verification-status { max-width: 100%; line-height: 1.5; }
+        }
     </style>
 </head>
 <body>

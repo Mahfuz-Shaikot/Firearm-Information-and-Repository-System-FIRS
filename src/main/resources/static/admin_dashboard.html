@@ -226,6 +226,31 @@
       width: 0%;
       transition: width .3s;
     }
+    @media (max-width: 1024px) {
+      .admin-wrap { flex-direction: column; }
+      .admin-wrap > .sidebar {
+        position: static; width: 100%; max-height: none; overflow: visible;
+        border-right: 0; border-bottom: 1px solid var(--border);
+      }
+      .admin-wrap > .sidebar > div:first-of-type {
+        display: flex; overflow-x: auto; padding: 8px !important; white-space: nowrap;
+      }
+      .admin-wrap > .sidebar > div:first-of-type .nav-item { flex: 0 0 auto; }
+      .admin-wrap > .sidebar > div:last-child { display: none; }
+      .admin-wrap > .main { width: 100%; min-width: 0; margin-left: 0; }
+      .admin-wrap .content { padding: 20px !important; }
+      .admin-wrap .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-wrap [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+      .admin-wrap .tabs { overflow-x: auto; }
+      .admin-wrap .tab-btn { flex: 0 0 auto; }
+    }
+    @media (max-width: 600px) {
+      .admin-wrap .stats-grid { grid-template-columns: 1fr; }
+      .admin-wrap .topbar { align-items: flex-start; }
+      .admin-wrap .topbar-end { margin-left: 0 !important; flex-wrap: wrap; }
+      .admin-wrap .badge-admin { white-space: normal; }
+      .admin-wrap .content { padding: 16px !important; }
+    }
   </style>
 </head>
 

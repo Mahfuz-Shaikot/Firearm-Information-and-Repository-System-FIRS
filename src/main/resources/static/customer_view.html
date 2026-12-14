@@ -109,6 +109,24 @@
     .pagination-container {
       display: flex; justify-content: center; margin-top: 40px;
     }
+    @media (max-width: 1024px) {
+      .customer-layout { flex-direction: column; margin-top: 104px; }
+      .filter-sidebar {
+        position: static; top: auto; width: 100%; height: auto; overflow: visible;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+        gap: 0 20px; border-right: 0; border-bottom: 1px solid var(--border);
+      }
+      .main-content { min-width: 0; margin-left: 0; padding: 24px; }
+      .products-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .customer-layout { margin-top: 104px; }
+      .filter-sidebar, .main-content { padding: 20px 16px; }
+      .filter-option { min-height: 44px; margin-bottom: 4px; }
+      .content-header { align-items: stretch; }
+      .sort-dropdown { flex-wrap: wrap; }
+      .sort-dropdown select { max-width: 100%; }
+    }
   </style>
 </head>
 <body>

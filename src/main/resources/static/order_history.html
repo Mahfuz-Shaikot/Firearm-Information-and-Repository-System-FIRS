@@ -159,6 +159,9 @@
             font-family: 'Rajdhani';
             font-size: 12px;
             letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
         }
 
         .no-orders {
@@ -173,6 +176,14 @@
             text-align: center;
             padding: 40px;
             color: var(--ash2);
+        }
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .orders-container { padding: 20px 16px; }
+            h1 { font-size: clamp(30px, 9vw, 36px); }
+            .order-filters { align-items: stretch; }
+            .search-box, .filter-select { min-width: 0; width: 100%; }
+            .orders-table { display: block; width: 100%; overflow-x: auto; white-space: nowrap; }
         }
     </style>
 </head>
