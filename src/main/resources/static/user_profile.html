@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{var firsTheme=localStorage.getItem('firs-theme');document.documentElement.setAttribute('data-theme',firsTheme==='light'?'light':'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
     <title>FIRS | User</title>
     <link rel="icon" href="./resources/icons/icons_knife.png" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,11 +152,11 @@
             verificationHtml = `<span class="verification-status"><img src="./resources/icons/icons_tick.png" width="12"> Customer Tier (Basic) — Handguns & Revolvers</span>
                                 <p style="color:var(--ash); font-size:14px; margin-top:12px;">Upgrade to Government/Militia or Dealer access by submitting credentials.</p>`;
         } else if (user.role === 'govt') {
-            verificationHtml = `<span class="verification-status" style="background:rgba(34,160,90,0.15); border-color:rgba(34,160,90,0.4); color:var(--green-b);"><img src="./resources/icons/icons_tick.png" width="12"> Government/Militia Verified — Full Catalog Access</span>`;
+            verificationHtml = `<span class="verification-status status-approved"><img src="./resources/icons/icons_tick.png" width="12"> Government/Militia Verified — Full Catalog Access</span>`;
         } else if (user.role === 'dealer') {
-            verificationHtml = `<span class="verification-status" style="background:rgba(200,160,32,0.15); border-color:rgba(200,160,32,0.4); color:var(--gold-b);"><img src="./resources/icons/icons_tick.png" width="12"> FFL Dealer Verified — Inventory & Bulk Orders</span>`;
+            verificationHtml = `<span class="verification-status status-warning"><img src="./resources/icons/icons_tick.png" width="12"> FFL Dealer Verified — Inventory & Bulk Orders</span>`;
         } else if (user.role === 'admin') {
-            verificationHtml = `<span class="verification-status" style="background:rgba(200,33,58,0.2); border-color:var(--border-r); color:var(--red-b);"><img src="./resources/icons/icons_tick.png" width="12"> Administrator — Full Platform Control</span>`;
+            verificationHtml = `<span class="verification-status status-danger"><img src="./resources/icons/icons_tick.png" width="12"> Administrator — Full Platform Control</span>`;
         }
         verifyDiv.innerHTML = verificationHtml;
 
@@ -165,7 +166,7 @@
             upgradeSection.innerHTML = `
                 <div class="field">
                     <label>Requested Tier</label>
-                    <select id="tierSelect" style="width:100%; padding:12px; background:var(--bg2); border:1px solid var(--border); color:white;">
+                    <select id="tierSelect" style="width:100%; padding:12px; background:var(--bg2); border:1px solid var(--border); color:var(--text-primary);">
                         <option value="customer">Customer (current)</option>
                         <option value="govt">Government / Militia</option>
                         <option value="dealer">Licensed Dealer (FFL)</option>

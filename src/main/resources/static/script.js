@@ -285,4 +285,60 @@ window.API_BASE = API_BASE;
 window.getMasterInventory = getMasterInventory;
 window.saveMasterInventory = saveMasterInventory;
 
-document.addEventListener('DOMContentLoaded', updateNavigation);
+const THEME_STORAGE_KEY = 'firs-theme';
+
+function updateThemeToggle(button) {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const icon = isLight
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+    const nextTheme = isLight ? 'dark' : 'light';
+
+    button.innerHTML = icon;
+    button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+    button.setAttribute('aria-pressed', String(isLight));
+}
+
+function setTheme(theme, persist = true) {
+    const selectedTheme = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', selectedTheme);
+    const button = document.querySelector('.theme-toggle');
+    if (button) updateThemeToggle(button);
+
+    if (persist) {
+        try {
+            localStorage.setItem(THEME_STORAGE_KEY, selectedTheme);
+        } catch (error) {
+            console.error('Unable to save theme preference:', error);
+        }
+    }
+}
+
+function initializeThemeToggle() {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'theme-toggle';
+    updateThemeToggle(button);
+    button.addEventListener('click', () => {
+        setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    });
+
+    const navigation = document.querySelector('nav:not(.sidenav)');
+    const navCta = navigation?.querySelector('.nav-cta');
+    const topbarActions = document.querySelector('.topbar-end');
+    if (navigation) navigation.insertBefore(button, navCta || null);
+    else if (topbarActions) topbarActions.append(button);
+    else {
+        button.classList.add('theme-toggle-floating');
+        document.body.append(button);
+    }
+}
+
+window.addEventListener('storage', event => {
+    if (event.key === THEME_STORAGE_KEY) setTheme(event.newValue, false);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    initializeThemeToggle();
+    updateNavigation();
+});
